@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>30 Clocks (10s per rotation)</title>
+  <style>
+    :root { --size: 90px; --rim: 5px; --hand-w: 3px; --hand-h: 36%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f5f5f5;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .wall {
+      display: grid;
+      grid-template-columns: repeat(6, var(--size));
+      gap: 18px;
+      padding: 24px;
+    }
+
+    .clock {
+      width: var(--size);
+      height: var(--size);
+      border: var(--rim) solid #000;
+      border-radius: 50%;
+      position: relative;
+      box-sizing: border-box;
+      background: #fff;
+      --start: 0deg; /* can be overridden per clock */
+    }
+
+    .hand {
+      position: absolute;
+      left: 50%;
+      top: calc(50% - var(--hand-h));
+      width: var(--hand-w);
+      height: var(--hand-h);
+      background: #000;
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(var(--start));
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: translateX(-50%) rotate(var(--start)); }
+      to   { transform: translateX(-50%) rotate(calc(360deg + var(--start))); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wall">
+    <div class="clock" style="--start: 6deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 8deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 10deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 12deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 9deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 7deg;"><div class="hand"></div></div>
+
+    <div class="clock" style="--start: 11deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 5deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 13deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 8deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 10deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 6deg;"><div class="hand"></div></div>
+
+    <div class="clock" style="--start: 7deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 9deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 12deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 11deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 5deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 13deg;"><div class="hand"></div></div>
+
+    <div class="clock" style="--start: 8deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 6deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 10deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 7deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 9deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 12deg;"><div class="hand"></div></div>
+
+    <div class="clock" style="--start: 11deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 5deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 13deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 8deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 10deg;"><div class="hand"></div></div>
+    <div class="clock" style="--start: 6deg;"><div class="hand"></div></div>
+  </div>
+</body>
+</html>
